@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <meta name="theme-color" content="#064E3B">
+    <title>Super Admin Portal | Saaf Karachi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <header class="portal-header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SK</span>
+            <span>Saaf Karachi</span>
+        </a>
+
+        <nav>
+            <a href="#admin-dashboard">Dashboard</a>
+            <a href="#admin-complaints">Complaints</a>
+            <a href="#admin-departments">Departments</a>
+            <a href="#admin-users">Accounts</a>
+            <a href="#admin-reports">Reports</a>
+        </nav>
+
+        <button type="button" id="adminLogoutBtn" class="btn btn-secondary">
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Admin Dashboard -->
+        <section id="admin-dashboard" class="portal-welcome">
+            <span class="eyebrow">Platform Control Center</span>
+            <h1>Super Admin Dashboard</h1>
+            <p>
+                Monitor cleanliness operations, verify complaints
+                and manage the Saaf Karachi platform.
+            </p>
+        </section>
+
+        <!-- Platform Statistics -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Complaints</span>
+                <strong id="adminTotalComplaints">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Awaiting Verification</span>
+                <strong id="adminPendingVerification">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Resolved Complaints</span>
+                <strong id="adminResolvedComplaints">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Total Departments</span>
+                <strong id="adminTotalDepartments">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Total Citizens</span>
+                <strong id="adminTotalCitizens">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Total Field Workers</span>
+                <strong id="adminTotalWorkers">0</strong>
+            </article>
+        </section>
+
+        <!-- Complaint Verification -->
+        <section id="admin-complaints" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Complaint Control</span>
+                <h2>Complaint Verification</h2>
+                <p>Review submitted complaints before assigning them to departments.</p>
+            </div>
+
+            <div class="filter-bar">
+                <label for="adminComplaintFilter">Complaint Status</label>
+
+                <select id="adminComplaintFilter">
+                    <option value="all">All Complaints</option>
+                    <option value="submitted">Submitted</option>
+                    <option value="under_review">Under Review</option>
+                    <option value="verified">Verified</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="reopened">Reopened</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+
+                <button type="button" id="refreshAdminComplaintsBtn" class="btn btn-secondary">
+                    Refresh Complaints
+                </button>
+            </div>
+
+            <div id="adminComplaintsList" class="complaint-list">
+                <p>All platform complaints will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Selected Complaint Review -->
+        <section id="admin-complaint-review" class="portal-section">
+            <div class="section-heading">
+                <h2>Review Complaint</h2>
+                <p>Check the submitted details, photo and location.</p>
+            </div>
+
+            <div id="adminSelectedComplaint">
+                <p>Select a complaint to review its information.</p>
+            </div>
+
+            <div id="adminComplaintPhoto">
+                <h3>Submitted Photo</h3>
+            </div>
+
+            <div id="adminComplaintLocation">
+                <h3>Complaint Location</h3>
+            </div>
+
+            <div id="adminComplaintMap" class="map-container"></div>
+
+            <div id="adminAiVerification">
+                <h3>AI Verification Result</h3>
+                <p id="adminAiCategory">Category: Not available</p>
+                <p id="adminAiSeverity">Severity: Not available</p>
+                <p id="adminAiConfidence">Confidence: Not available</p>
+                <p id="adminAiDuplicate">Duplicate Check: Not available</p>
+                <p>
+                    AI results are recommendations. Final verification
+                    must be made by an authorized human reviewer.
+                </p>
+            </div>
+
+            <form id="adminVerificationForm">
+                <label for="adminVerificationDecision">Verification Decision</label>
+
+                <select id="adminVerificationDecision" required>
+                    <option value="">Select decision</option>
+                    <option value="verified">Verify Complaint</option>
+                    <option value="rejected">Reject Complaint</option>
+                    <option value="under_review">Keep Under Review</option>
+                </select>
+
+                <label for="adminSeverity">Complaint Severity</label>
+                <select id="adminSeverity">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="critical">Critical</option>
+                </select>
+
+                <label for="adminDepartmentSelect">Assign Department</label>
+                <select id="adminDepartmentSelect">
+                    <option value="">Select department</option>
+                </select>
+
+                <label for="adminVerificationNotes">Admin Notes</label>
+                <textarea
+                    id="adminVerificationNotes"
+                    rows="4"
+                    placeholder="Write verification notes..."
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Verification
+                </button>
+
+                <p id="adminVerificationMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Department Management -->
+        <section id="admin-departments" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Organization Management</span>
+                <h2>Department Management</h2>
+                <p>Create and manage departments across Karachi.</p>
+            </div>
+
+            <div id="adminDepartmentsList" class="department-list">
+                <p>Department records will appear here.</p>
+            </div>
+
+            <div class="create-department-section">
+                <h3>Create Department</h3>
+
+                <form id="createDepartmentForm">
+                    <label for="newDepartmentName">Department Name</label>
+                    <input
+                        type="text"
+                        id="newDepartmentName"
+                        required
+                        placeholder="Enter department name"
+                    >
+
+                    <label for="newDepartmentDescription">Description</label>
+                    <textarea
+                        id="newDepartmentDescription"
+                        rows="3"
+                        placeholder="Department responsibilities..."
+                    ></textarea>
+
+                    <label for="newDepartmentCategories">Complaint Categories</label>
+                    <select id="newDepartmentCategories" multiple>
+                        <option value="garbage_pile">Garbage Pile</option>
+                        <option value="overflowing_dustbin">Overflowing Dustbin</option>
+                        <option value="dirty_street">Dirty Street</option>
+                        <option value="illegal_dumping">Illegal Dumping</option>
+                        <option value="blocked_drain">Blocked Drain</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Department
+                    </button>
+
+                    <p id="createDepartmentMessage" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Department Areas -->
+        <section id="admin-areas" class="portal-section">
+            <div class="section-heading">
+                <h2>Department Area Management</h2>
+                <p>Manage the areas covered by each department.</p>
+            </div>
+
+            <form id="departmentAreaForm">
+                <label for="areaDepartmentSelect">Department</label>
+                <select id="areaDepartmentSelect" required>
+                    <option value="">Select department</option>
+                </select>
+
+                <label for="areaName">Area Name</label>
+                <input
+                    type="text"
+                    id="areaName"
+                    required
+                    placeholder="Enter area name"
+                >
+
+                <label for="areaDetails">Area Details</label>
+                <textarea
+                    id="areaDetails"
+                    rows="3"
+                    placeholder="Add area details..."
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Save Department Area
+                </button>
+
+                <p id="departmentAreaMessage" aria-live="polite"></p>
+            </form>
+
+            <div id="adminAreasList">
+                <p>Department areas will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Account Management -->
+        <section id="admin-users" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Access Control</span>
+                <h2>Account Management</h2>
+                <p>Manage authorized department accounts and platform users.</p>
+            </div>
+
+            <div class="account-management-card">
+                <h3>Create Department Supervisor Account</h3>
+                <p>
+                    Only Super Admin can create department supervisor accounts.
+                    A department may have multiple supervisors.
+                </p>
+
+                <form id="createSupervisorForm">
+                    <label for="supervisorName">Supervisor Full Name</label>
+                    <input
+                        type="text"
+                        id="supervisorName"
+                        required
+                        placeholder="Enter supervisor name"
+                    >
+
+                    <label for="supervisorPhone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="supervisorPhone"
+                        required
+                        placeholder="+92XXXXXXXXXX"
+                    >
+
+                    <label for="supervisorEmail">Email</label>
+                    <input
+                        type="email"
+                        id="supervisorEmail"
+                        required
+                        placeholder="Enter supervisor email"
+                    >
+
+                    <label for="supervisorDepartment">Department</label>
+                    <select id="supervisorDepartment" required>
+                        <option value="">Select department</option>
+                    </select>
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Supervisor Account
+                    </button>
+
+                    <p id="createSupervisorMessage" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="account-management-card">
+                <h3>Platform Users</h3>
+
+                <div class="filter-bar">
+                    <label for="adminUserRoleFilter">Filter by Role</label>
+                    <select id="adminUserRoleFilter">
+                        <option value="all">All Users</option>
+                        <option value="citizen">Citizens</option>
+                        <option value="department">Supervisors</option>
+                        <option value="worker">Field Workers</option>
+                        <option value="admin">Super Admins</option>
+                    </select>
+
+                    <button type="button" id="refreshAdminUsersBtn" class="btn btn-secondary">
+                        Refresh Users
+                    </button>
+                </div>
+
+                <div id="adminUsersList">
+                    <p>Platform user records will appear here.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assignments -->
+        <section id="admin-assignments" class="portal-section">
+            <div class="section-heading">
+                <h2>Platform Assignments</h2>
+                <p>Monitor complaint assignments across departments.</p>
+            </div>
+
+            <div id="adminAssignmentsList">
+                <p>Assignment records will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Feedback -->
+        <section id="admin-feedback" class="portal-section">
+            <div class="section-heading">
+                <h2>Citizen Feedback</h2>
+                <p>Review citizen satisfaction and complaint feedback.</p>
+            </div>
+
+            <div id="adminFeedbackList">
+                <p>Citizen feedback records will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Reports -->
+        <section id="admin-reports" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Insights & Accountability</span>
+                <h2>Platform Reports</h2>
+                <p>Monitor performance across the Saaf Karachi platform.</p>
+            </div>
+
+            <div class="performance-grid">
+                <article class="stat-card">
+                    <span>Resolution Rate</span>
+                    <strong id="adminResolutionRate">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Average Resolution Time</span>
+                    <strong id="adminAverageResolutionTime">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Overdue Complaints</span>
+                    <strong id="adminOverdueComplaints">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Citizen Satisfaction</span>
+                    <strong id="adminCitizenSatisfaction">--</strong>
+                </article>
+            </div>
+
+            <div id="adminReportsContent">
+                <p>Detailed platform reports will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section id="admin-notifications" class="portal-section">
+            <h2>Admin Notifications</h2>
+
+            <div id="adminNotificationsList">
+                <p>Admin notifications will appear here.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>Saaf Karachi — Super Admin Control Center.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

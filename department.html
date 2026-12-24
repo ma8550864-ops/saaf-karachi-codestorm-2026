@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064E3B">
+    <title>Department Portal | Saaf Karachi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/department.css">
+</head>
+<body>
+
+    <header class="portal-header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SK</span>
+            <span>Saaf Karachi</span>
+        </a>
+
+        <nav>
+            <a href="#department-dashboard">Dashboard</a>
+            <a href="#department-complaints">Complaints</a>
+            <a href="#department-team">Team</a>
+            <a href="#department-performance">Performance</a>
+        </nav>
+
+        <button type="button" id="departmentLogoutBtn" class="btn btn-secondary">
+            Logout
+        </button>
+    </header>
+
+    <main class="dashboard-container">
+
+        <!-- Department Dashboard -->
+        <section id="department-dashboard" class="portal-welcome">
+            <span class="eyebrow">Department Management</span>
+            <h1>Department Dashboard</h1>
+            <p id="departmentWelcomeText">
+                Manage your department's cleanliness operations.
+            </p>
+            <p id="departmentName">Department Name</p>
+        </section>
+
+        <!-- Dashboard Statistics -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Complaints</span>
+                <strong id="departmentTotalComplaints">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Pending Complaints</span>
+                <strong id="departmentPendingComplaints">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>In Progress</span>
+                <strong id="departmentInProgressComplaints">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Completed</span>
+                <strong id="departmentCompletedComplaints">0</strong>
+            </article>
+        </section>
+
+        <!-- Complaint Management -->
+        <section id="department-complaints" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Operations</span>
+                <h2>Department Complaints</h2>
+                <p>Review and manage complaints assigned to your department.</p>
+            </div>
+
+            <div class="filter-bar">
+                <label for="departmentStatusFilter">Filter by Status</label>
+                <select id="departmentStatusFilter">
+                    <option value="all">All Complaints</option>
+                    <option value="verified">Verified</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="reopened">Reopened</option>
+                </select>
+
+                <button type="button" id="refreshDepartmentComplaintsBtn" class="btn btn-secondary">
+                    Refresh
+                </button>
+            </div>
+
+            <div id="departmentComplaintsList" class="complaint-list">
+                <p>Department complaints will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Selected Complaint Details -->
+        <section id="department-complaint-details" class="portal-section">
+            <h2>Complaint Details</h2>
+
+            <div id="departmentSelectedComplaint">
+                <p>Select a complaint to see its details.</p>
+            </div>
+
+            <div id="departmentComplaintEvidence">
+                <h3>Submitted Evidence</h3>
+                <div id="departmentComplaintPhoto"></div>
+                <p id="departmentComplaintLocation"></p>
+            </div>
+
+            <div id="departmentComplaintHistory">
+                <h3>Complaint History</h3>
+                <div id="departmentComplaintTimeline" class="timeline"></div>
+            </div>
+        </section>
+
+        <!-- Assign Worker -->
+        <section id="department-assignment" class="portal-section">
+            <div class="section-heading">
+                <h2>Assign Field Worker</h2>
+                <p>Assign a verified complaint to an available worker.</p>
+            </div>
+
+            <form id="departmentAssignmentForm">
+                <label for="assignmentComplaintId">Complaint</label>
+                <select id="assignmentComplaintId" required>
+                    <option value="">Select complaint</option>
+                </select>
+
+                <label for="assignmentWorkerId">Field Worker</label>
+                <select id="assignmentWorkerId" required>
+                    <option value="">Select field worker</option>
+                </select>
+
+                <label for="assignmentDeadline">Deadline</label>
+                <input
+                    type="datetime-local"
+                    id="assignmentDeadline"
+                    required
+                >
+
+                <button type="submit" class="btn btn-primary">
+                    Assign Task
+                </button>
+
+                <p id="departmentAssignmentMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Team Management -->
+        <section id="department-team" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">People & Operations</span>
+                <h2>Department Team</h2>
+                <p>View supervisors and field workers in your department.</p>
+            </div>
+
+            <div class="team-grid">
+                <article class="team-card">
+                    <h3>Department Supervisors</h3>
+                    <div id="departmentSupervisorsList">
+                        <p>Supervisor records will appear here.</p>
+                    </div>
+                </article>
+
+                <article class="team-card">
+                    <h3>Field Workers</h3>
+                    <div id="departmentWorkersList">
+                        <p>Worker records will appear here.</p>
+                    </div>
+                </article>
+            </div>
+
+            <button type="button" id="refreshDepartmentTeamBtn" class="btn btn-secondary">
+                Refresh Team
+            </button>
+
+            <div class="create-worker-section">
+                <h3>Create Field Worker Account</h3>
+                <p>
+                    Department supervisors can create worker accounts
+                    for their own department.
+                </p>
+
+                <form id="createWorkerForm">
+                    <label for="newWorkerName">Worker Full Name</label>
+                    <input
+                        type="text"
+                        id="newWorkerName"
+                        required
+                        placeholder="Enter worker name"
+                    >
+
+                    <label for="newWorkerPhone">Worker Phone</label>
+                    <input
+                        type="tel"
+                        id="newWorkerPhone"
+                        required
+                        placeholder="+92XXXXXXXXXX"
+                    >
+
+                    <label for="newWorkerEmail">Worker Email</label>
+                    <input
+                        type="email"
+                        id="newWorkerEmail"
+                        required
+                        placeholder="Enter worker email"
+                    >
+
+                    <button type="submit" class="btn btn-primary">
+                        Create Worker Account
+                    </button>
+
+                    <p id="createWorkerMessage" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Areas -->
+        <section id="department-areas" class="portal-section">
+            <div class="section-heading">
+                <h2>Department Areas</h2>
+                <p>View the areas assigned to your department.</p>
+            </div>
+
+            <div id="departmentAreasList">
+                <p>Department area records will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Review Work -->
+        <section id="department-review" class="portal-section">
+            <div class="section-heading">
+                <h2>Review Completed Work</h2>
+                <p>Check field worker evidence before approving a task.</p>
+            </div>
+
+            <div id="departmentWorkReviewList">
+                <p>Completed tasks awaiting review will appear here.</p>
+            </div>
+
+            <form id="departmentReviewForm">
+                <label for="reviewAssignmentId">Assignment</label>
+                <input
+                    type="text"
+                    id="reviewAssignmentId"
+                    placeholder="Selected assignment ID"
+                    required
+                >
+
+                <label for="reviewDecision">Review Decision</label>
+                <select id="reviewDecision" required>
+                    <option value="">Select decision</option>
+                    <option value="approved">Approve Work</option>
+                    <option value="rework">Request Rework</option>
+                </select>
+
+                <label for="reviewMessage">Review Notes</label>
+                <textarea
+                    id="reviewMessage"
+                    rows="4"
+                    placeholder="Write review notes..."
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Review
+                </button>
+
+                <p id="departmentReviewMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Performance -->
+        <section id="department-performance" class="portal-section">
+            <div class="section-heading">
+                <h2>Department Performance</h2>
+                <p>Monitor resolution progress and service quality.</p>
+            </div>
+
+            <div class="performance-grid">
+                <article class="stat-card">
+                    <span>On-Time Completion</span>
+                    <strong id="departmentOnTimeRate">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Average Resolution Time</span>
+                    <strong id="departmentAverageTime">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Citizen Satisfaction</span>
+                    <strong id="departmentSatisfaction">--</strong>
+                </article>
+
+                <article class="stat-card">
+                    <span>Reopened Complaints</span>
+                    <strong id="departmentReopenedCount">--</strong>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>Saaf Karachi — Department Management Portal.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/department.js"></script>
+</body>
+</html>

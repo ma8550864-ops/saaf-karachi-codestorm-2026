@@ -1,0 +1,897 @@
+
+/* ============================================
+   SAAF KARACHI
+   DEPARTMENT PORTAL - FINAL DASHBOARD DESIGN
+   Forest Green / Emerald / Mint
+============================================ */
+
+:root {
+    --forest: #064E3B;
+    --forest-dark: #033B2D;
+    --emerald: #087F5B;
+    --fresh-green: #16A36A;
+    --mint: #DDF7EA;
+    --mint-light: #ECFDF3;
+    --background: #F2FAF5;
+    --white: #FFFFFF;
+    --text: #173B2E;
+    --muted: #668276;
+    --border: #DCECE2;
+    --red: #DC4444;
+    --yellow: #D99121;
+    --blue: #3575B8;
+    --shadow: 0 5px 22px rgba(6, 78, 59, 0.07);
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+/* ============================================
+   SIDEBAR HEADER
+============================================ */
+
+.portal-header {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    background: var(--forest);
+    color: var(--white);
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    padding: 28px 18px;
+    box-shadow: 5px 0 20px rgba(3, 59, 45, 0.12);
+}
+
+/* LOGO */
+
+.portal-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    color: var(--white);
+    text-decoration: none;
+    font-size: 19px;
+    font-weight: 800;
+
+    padding: 0 8px 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--white);
+    color: var(--forest);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 15px;
+    font-weight: 900;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.portal-header nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 35px;
+}
+
+.portal-header nav a {
+    display: flex;
+    align-items: center;
+
+    color: #DDF7EA;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    padding: 13px 15px;
+    border-radius: 9px;
+
+    transition: 0.2s;
+}
+
+.portal-header nav a:hover,
+.portal-header nav a:focus {
+    background: var(--mint);
+    color: var(--forest);
+}
+
+/* LOGOUT */
+
+#departmentLogoutBtn {
+    width: 100%;
+    margin-top: auto;
+
+    background: var(--white);
+    color: var(--forest);
+
+    border: none;
+    border-radius: 9px;
+    padding: 12px;
+
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+#departmentLogoutBtn:hover {
+    background: var(--mint);
+    transform: translateY(-2px);
+}
+
+/* ============================================
+   MAIN DASHBOARD
+============================================ */
+
+.dashboard-container {
+    width: auto;
+    max-width: 1550px;
+
+    margin-left: 250px;
+    padding: 35px 38px;
+}
+
+/* ============================================
+   WELCOME SECTION
+============================================ */
+
+.portal-welcome {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        120deg,
+        var(--forest),
+        var(--emerald)
+    );
+
+    color: var(--white);
+    border-radius: 18px;
+
+    padding: 35px;
+    margin-bottom: 27px;
+
+    box-shadow: var(--shadow);
+}
+
+.portal-welcome::after {
+    content: "";
+    position: absolute;
+
+    width: 230px;
+    height: 230px;
+    right: -75px;
+    top: -95px;
+
+    border: 35px solid rgba(255, 255, 255, 0.07);
+    border-radius: 50%;
+}
+
+.eyebrow {
+    display: inline-block;
+
+    color: var(--mint);
+    font-size: 11px;
+    font-weight: 800;
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 9px;
+}
+
+.portal-welcome h1 {
+    color: var(--white);
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 7px;
+}
+
+.portal-welcome p {
+    color: #E2F7EC;
+    font-size: 14px;
+}
+
+#departmentName {
+    display: inline-block;
+
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+
+    padding: 6px 14px;
+    margin-top: 16px;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ============================================
+   DASHBOARD STATISTICS
+============================================ */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    padding: 23px;
+    box-shadow: var(--shadow);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 5px;
+    height: 100%;
+
+    background: var(--emerald);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(6, 78, 59, 0.11);
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted);
+
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--forest);
+
+    font-size: 32px;
+    font-weight: 800;
+}
+
+/* ============================================
+   GENERAL SECTIONS
+============================================ */
+
+.portal-section {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 27px;
+    margin-bottom: 25px;
+
+    box-shadow: var(--shadow);
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading .eyebrow {
+    color: var(--emerald);
+}
+
+.section-heading h2,
+.portal-section > h2 {
+    color: var(--forest);
+    font-size: 21px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ============================================
+   COMPLAINT FILTER BAR
+============================================ */
+
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.filter-bar label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.filter-bar select {
+    flex: 1;
+    min-width: 180px;
+}
+
+/* ============================================
+   INPUTS AND FORMS
+============================================ */
+
+.portal-section label {
+    display: block;
+
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 7px;
+}
+
+.portal-section input,
+.portal-section select,
+.portal-section textarea {
+    width: 100%;
+
+    background: #FCFEFC;
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    padding: 12px 14px;
+    margin-bottom: 15px;
+
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.portal-section textarea {
+    resize: vertical;
+    min-height: 105px;
+}
+
+.portal-section input:focus,
+.portal-section select:focus,
+.portal-section textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.10);
+}
+
+/* ============================================
+   BUTTONS
+============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.2s;
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--emerald);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--forest);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: var(--mint);
+    color: var(--forest);
+}
+
+.btn-secondary:hover {
+    background: #C8EED9;
+}
+
+/* ============================================
+   COMPLAINT LIST
+============================================ */
+
+.complaint-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.complaint-list > p {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 18px;
+}
+
+.complaint-card {
+    background: #FCFEFC;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: 0.2s;
+}
+
+.complaint-card:hover {
+    border-color: var(--emerald);
+    box-shadow: var(--shadow);
+}
+
+.complaint-card h3 {
+    color: var(--forest);
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.complaint-card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+/* ============================================
+   SELECTED COMPLAINT
+============================================ */
+
+#departmentSelectedComplaint,
+#departmentComplaintEvidence,
+#departmentComplaintHistory {
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 16px;
+}
+
+#departmentSelectedComplaint p,
+#departmentComplaintLocation {
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#departmentComplaintEvidence h3,
+#departmentComplaintHistory h3 {
+    color: var(--forest);
+    font-size: 16px;
+    margin-bottom: 13px;
+}
+
+#departmentComplaintPhoto img {
+    max-width: 100%;
+    width: 260px;
+    max-height: 210px;
+
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+/* ============================================
+   COMPLAINT TIMELINE
+============================================ */
+
+.timeline {
+    border-left: 2px solid #B8DDC8;
+    padding-left: 20px;
+    margin-left: 8px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 18px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+
+    left: -27px;
+    top: 6px;
+
+    width: 10px;
+    height: 10px;
+
+    background: var(--emerald);
+    border: 3px solid var(--mint);
+    border-radius: 50%;
+}
+
+/* ============================================
+   ASSIGNMENT FORM
+============================================ */
+
+#departmentAssignmentForm {
+    max-width: 700px;
+}
+
+#departmentAssignmentMessage,
+#createWorkerMessage,
+#departmentReviewMessage {
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ============================================
+   TEAM MANAGEMENT
+============================================ */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.team-card {
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 21px;
+}
+
+.team-card h3 {
+    color: var(--forest);
+    font-size: 17px;
+    margin-bottom: 14px;
+}
+
+.team-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ============================================
+   CREATE WORKER ACCOUNT
+============================================ */
+
+.create-worker-section {
+    background: #F8FCF9;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    padding: 23px;
+    margin-top: 23px;
+}
+
+.create-worker-section h3 {
+    color: var(--forest);
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.create-worker-section > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+#createWorkerForm {
+    max-width: 700px;
+}
+
+/* ============================================
+   DEPARTMENT AREAS
+============================================ */
+
+#departmentAreasList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#departmentAreasList > p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.area-card {
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 17px;
+}
+
+.area-card h3 {
+    color: var(--forest);
+    font-size: 15px;
+}
+
+.area-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ============================================
+   WORK REVIEW
+============================================ */
+
+#departmentWorkReviewList {
+    margin-bottom: 20px;
+}
+
+.work-review-card {
+    background: var(--mint-light);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.work-review-card h3 {
+    color: var(--forest);
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.work-review-card img {
+    width: 160px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 9px;
+    margin: 7px;
+}
+
+#departmentReviewForm {
+    max-width: 700px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+}
+
+/* ============================================
+   PERFORMANCE
+============================================ */
+
+.performance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.performance-grid .stat-card {
+    background: var(--mint-light);
+    box-shadow: none;
+}
+
+.performance-grid .stat-card:hover {
+    box-shadow: var(--shadow);
+}
+
+/* ============================================
+   FOOTER
+============================================ */
+
+.main-footer {
+    margin-left: 250px;
+    background: var(--forest);
+    color: var(--mint);
+
+    text-align: center;
+    padding: 22px 15px;
+}
+
+.main-footer p {
+    font-size: 13px;
+}
+
+/* ============================================
+   TABLET RESPONSIVE
+============================================ */
+
+@media (max-width: 1100px) {
+    .dashboard-container {
+        padding: 28px 24px;
+    }
+
+    .stats-grid,
+    .performance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ============================================
+   MOBILE RESPONSIVE
+============================================ */
+
+@media (max-width: 700px) {
+
+    .portal-header {
+        position: sticky;
+        top: 0;
+
+        width: 100%;
+        height: auto;
+
+        padding: 11px 15px;
+
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+    .portal-header .logo {
+        padding: 0;
+        border: none;
+        font-size: 16px;
+        margin-right: auto;
+    }
+
+    .logo-icon {
+        width: 35px;
+        height: 35px;
+        border-radius: 9px;
+    }
+
+    .portal-header nav {
+        order: 3;
+        width: 100%;
+
+        display: flex;
+        flex-direction: row;
+
+        overflow-x: auto;
+        gap: 6px;
+
+        margin-top: 5px;
+        padding-bottom: 3px;
+    }
+
+    .portal-header nav a {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 8px 11px;
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    #departmentLogoutBtn {
+        width: auto;
+        margin: 0;
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .dashboard-container {
+        width: 100%;
+        margin: 0;
+        padding: 18px 14px;
+    }
+
+    .portal-welcome {
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .portal-welcome h1 {
+        font-size: 23px;
+    }
+
+    .portal-section {
+        padding: 19px 15px;
+        border-radius: 13px;
+    }
+
+    .section-heading h2,
+    .portal-section > h2 {
+        font-size: 19px;
+    }
+
+    .stats-grid {
+        gap: 11px;
+    }
+
+    .stat-card {
+        padding: 16px 13px;
+    }
+
+    .stat-card span {
+        font-size: 11px;
+    }
+
+    .stat-card strong {
+        font-size: 25px;
+    }
+
+    .complaint-list,
+    .team-grid,
+    #departmentAreasList {
+        grid-template-columns: 1fr;
+    }
+
+    .performance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-bar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .filter-bar select {
+        width: 100%;
+    }
+
+    .main-footer {
+        margin-left: 0;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .stats-grid,
+    .performance-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portal-welcome h1 {
+        font-size: 21px;
+    }
+
+    .portal-header .logo {
+        font-size: 14px;
+    }
+}

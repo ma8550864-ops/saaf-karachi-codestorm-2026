@@ -1,0 +1,44 @@
+SAAF KARACHI — REVIEWED BUILD TEST REPORT
+Audit date: 2026-12-25
+Source: SAAF-KARACHI-AUDITED(1).zip uploaded in this conversation
+Build: Reviewed source with OTP form and feedback-history fixes
+
+INDEPENDENTLY EXECUTED CHECKS — PASS
+- All 14 JavaScript files pass `node --check`.
+- The Supabase Edge Function TypeScript file passes Node's TypeScript syntax check. This is not a Deno type-check or deployment test.
+- All 5 HTML pages parse; no duplicate element IDs were found.
+- All local script, stylesheet and image references in the 5 HTML pages resolve to files in the package.
+- JavaScript DOM element IDs referenced by the Citizen, Department, Worker and Admin portal scripts exist in their corresponding HTML pages.
+- All 5 CSS files parse without CSS parser errors.
+- `vercel.json` parses as JSON.
+- SQL dollar-quote and named DO-block delimiters are balanced. This is not SQL execution against PostgreSQL.
+- Every frontend RPC name found in JavaScript has a matching function name in `supabase/schema.sql`.
+- No service-role key or service-role reference was found in browser HTML/JavaScript.
+- Included Node smoke tests pass for SMS/email OTP request payloads, SMS/email verification payloads, and latest-feedback lookup.
+
+FIXES INCLUDED IN THIS REVIEWED BUILD
+- Citizen OTP send/verify buttons now submit their forms, so keyboard Enter works and each action has one event handler path.
+- Feedback is treated as a history: a citizen can submit a new feedback record after a complaint is reopened and later resolved again. The SQL migration drops the old one-feedback-per-complaint unique constraint without deleting existing feedback rows; an index supports history lookup.
+- Feedback lookup returns the most recent feedback record.
+- The earlier reviewed-build fixes remain included: legacy `reference_no` compatibility, guarded complaint state transitions, Citizen GPS-to-map connection, and Admin complaint photo/location display connection.
+
+NOT VERIFIED — REQUIRES HOSTED SERVICES OR A REAL DEVICE
+- Actual SMS OTP delivery and phone-auth provider/credits.
+- Actual email OTP delivery and SMTP/template configuration.
+- Applying `schema.sql` to the live database and confirming compatibility with its exact schema/data.
+- Live RLS behavior and role isolation against the hosted Supabase project.
+- Live Edge Function deployment and real supervisor/worker account creation.
+- Real private Storage uploads, signed URL retrieval and deletion.
+- Real camera/GPS permissions on a physical phone.
+- Full browser rendering and responsive interaction. No browser automation runtime is available in this environment.
+- Vercel production deployment and live-domain checks.
+
+FEATURES STILL PLACEHOLDERS / NOT CONNECTED
+- The Admin AI-verification panel has no AI service/model integration or API call.
+- The Cool Karachi map has no real tree/water-point dataset or rendering workflow.
+
+DEPLOYMENT SAFETY
+- Back up the live Supabase database before applying `supabase/schema.sql`.
+- Do not share account passwords in chat.
+- The browser uses only the Supabase publishable key. Keep `SUPABASE_SERVICE_ROLE_KEY` only in Supabase Edge Function secrets.
+- Vercel hosting alone does not configure Supabase Auth, database policies, Storage, or Edge Functions.

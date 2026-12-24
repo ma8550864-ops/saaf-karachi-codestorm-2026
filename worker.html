@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064E3B">
+
+    <title>Field Worker Portal | Saaf Karachi</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/worker.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="portal-header">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SK</span>
+            <span>Saaf Karachi</span>
+        </a>
+
+        <nav>
+            <a href="#worker-dashboard">Dashboard</a>
+            <a href="#worker-tasks">My Tasks</a>
+            <a href="#worker-evidence">Evidence</a>
+            <a href="#worker-profile">Profile</a>
+        </nav>
+
+        <button type="button" id="workerLogoutBtn" class="btn btn-secondary">
+            Logout
+        </button>
+
+    </header>
+
+
+    <main class="dashboard-container">
+
+        <!-- WORKER DASHBOARD -->
+        <section id="worker-dashboard" class="portal-welcome">
+
+            <span class="eyebrow">Field Operations</span>
+
+            <h1>Field Worker Dashboard</h1>
+
+            <p id="workerWelcomeText">
+                Welcome. View and manage your assigned cleanliness tasks.
+            </p>
+
+        </section>
+
+
+        <!-- WORKER STATISTICS -->
+        <section class="stats-grid">
+
+            <article class="stat-card">
+                <span>Assigned Tasks</span>
+                <strong id="workerAssignedTasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>In Progress</span>
+                <strong id="workerInProgressTasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Completed</span>
+                <strong id="workerCompletedTasks">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Overdue Tasks</span>
+                <strong id="workerOverdueTasks">0</strong>
+            </article>
+
+        </section>
+
+
+        <!-- MY TASKS -->
+        <section id="worker-tasks" class="portal-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">Assigned Work</span>
+
+                <h2>My Tasks</h2>
+
+                <p>
+                    View complaints assigned to you by your department.
+                </p>
+
+            </div>
+
+
+            <div class="filter-bar">
+
+                <label for="workerTaskFilter">Task Status</label>
+
+                <select id="workerTaskFilter">
+
+                    <option value="all">All Tasks</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="in_progress">In Progress</option>
+                    <option value="submitted">Awaiting Review</option>
+                    <option value="approved">Approved</option>
+                    <option value="rework">Rework Required</option>
+
+                </select>
+
+
+                <button
+                    type="button"
+                    id="refreshWorkerTasksBtn"
+                    class="btn btn-secondary"
+                >
+                    Refresh Tasks
+                </button>
+
+            </div>
+
+
+            <div id="workerTasksList" class="task-list">
+
+                <p>Your assigned tasks will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK DETAILS -->
+        <section id="worker-task-details" class="portal-section">
+
+            <div class="section-heading">
+
+                <h2>Task Details</h2>
+
+                <p>
+                    Review the complaint before starting work.
+                </p>
+
+            </div>
+
+
+            <div id="workerSelectedTask">
+
+                <p>Select a task to see its details.</p>
+
+            </div>
+
+
+            <div class="task-information">
+
+                <p>
+                    <strong>Complaint ID:</strong>
+                    <span id="workerComplaintNumber">--</span>
+                </p>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span id="workerComplaintCategory">--</span>
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    <span id="workerComplaintAddress">--</span>
+                </p>
+
+                <p>
+                    <strong>Deadline:</strong>
+                    <span id="workerTaskDeadline">--</span>
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span id="workerTaskStatus">--</span>
+                </p>
+
+            </div>
+
+
+            <!-- CITIZEN COMPLAINT PHOTO -->
+            <div id="workerComplaintPhoto">
+
+                <h3>Citizen Submitted Photo</h3>
+
+            </div>
+
+
+            <button
+                type="button"
+                id="startWorkerTaskBtn"
+                class="btn btn-primary"
+            >
+                Start Task
+            </button>
+
+
+            <p id="workerTaskActionMessage" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- BEFORE AND AFTER CAMERA EVIDENCE -->
+        <section id="worker-evidence" class="portal-section">
+
+            <div class="section-heading">
+
+                <span class="eyebrow">Work Evidence</span>
+
+                <h2>Submit Before & After Photos</h2>
+
+                <p>
+                    Capture genuine evidence using your device camera.
+                    Gallery uploads are not allowed.
+                </p>
+
+            </div>
+
+
+            <form id="workerEvidenceForm">
+
+
+                <!-- SELECT TASK -->
+                <div class="worker-task-selection">
+
+                    <label for="workerEvidenceTaskId">
+                        Select Active Task ID
+                    </label>
+
+                    <input
+                        type="text"
+                        id="workerEvidenceTaskId"
+                        placeholder="Select your active task"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- BEFORE WORK CAMERA -->
+                <div class="evidence-upload-card">
+
+                    <h3>Before Work Photo</h3>
+
+                    <p>
+                        Capture the original condition of the location
+                        before starting the cleaning work.
+                    </p>
+
+
+                    <div class="worker-camera-area">
+
+                        <video
+                            id="workerBeforeCamera"
+                            class="worker-camera-video"
+                            autoplay
+                            playsinline
+                            muted
+                        ></video>
+
+                        <img
+                            id="workerBeforePreview"
+                            class="worker-camera-preview"
+                            alt="Before work photo preview"
+                        >
+
+                    </div>
+
+
+                    <div class="worker-camera-controls">
+
+                        <button
+                            type="button"
+                            id="workerOpenBeforeCameraBtn"
+                            class="btn btn-secondary"
+                        >
+                            Open Camera
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="workerCaptureBeforeBtn"
+                            class="btn btn-primary"
+                        >
+                            Capture Before Photo
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="workerRetakeBeforeBtn"
+                            class="btn btn-secondary"
+                        >
+                            Retake Photo
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AFTER WORK CAMERA -->
+                <div class="evidence-upload-card">
+
+                    <h3>After Work Photo</h3>
+
+                    <p>
+                        Capture the location again after completing
+                        the cleaning work.
+                    </p>
+
+
+                    <div class="worker-camera-area">
+
+                        <video
+                            id="workerAfterCamera"
+                            class="worker-camera-video"
+                            autoplay
+                            playsinline
+                            muted
+                        ></video>
+
+                        <img
+                            id="workerAfterPreview"
+                            class="worker-camera-preview"
+                            alt="After work photo preview"
+                        >
+
+                    </div>
+
+
+                    <div class="worker-camera-controls">
+
+                        <button
+                            type="button"
+                            id="workerOpenAfterCameraBtn"
+                            class="btn btn-secondary"
+                        >
+                            Open Camera
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="workerCaptureAfterBtn"
+                            class="btn btn-primary"
+                        >
+                            Capture After Photo
+                        </button>
+
+
+                        <button
+                            type="button"
+                            id="workerRetakeAfterBtn"
+                            class="btn btn-secondary"
+                        >
+                            Retake Photo
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- COMPLETION NOTES -->
+                <div class="worker-completion-notes">
+
+                    <label for="workerCompletionNotes">
+                        Work Completion Notes
+                    </label>
+
+                    <textarea
+                        id="workerCompletionNotes"
+                        rows="4"
+                        placeholder="Describe the work completed..."
+                    ></textarea>
+
+                </div>
+
+
+                <!-- SUBMIT EVIDENCE -->
+                <button
+                    type="submit"
+                    id="submitWorkerEvidenceBtn"
+                    class="btn btn-primary"
+                >
+                    Submit Evidence
+                </button>
+
+
+                <p id="workerEvidenceMessage" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- TASK COMPLETION -->
+        <section id="worker-completion" class="portal-section">
+
+            <h2>Complete Task</h2>
+
+            <p>
+                Once your evidence is submitted, send the task
+                for department supervisor review.
+            </p>
+
+
+            <button
+                type="button"
+                id="completeWorkerTaskBtn"
+                class="btn btn-primary"
+            >
+                Submit Task for Review
+            </button>
+
+
+            <p id="workerCompletionMessage" aria-live="polite"></p>
+
+        </section>
+
+
+
+        <!-- WORKER NOTIFICATIONS -->
+        <section id="worker-notifications" class="portal-section">
+
+            <h2>Notifications</h2>
+
+
+            <button
+                type="button"
+                id="refreshWorkerNotificationsBtn"
+                class="btn btn-secondary"
+            >
+                Refresh Notifications
+            </button>
+
+
+            <div id="workerNotificationsList">
+
+                <p>Your notifications will appear here.</p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- WORKER PROFILE -->
+        <section id="worker-profile" class="portal-section">
+
+            <div class="section-heading">
+
+                <h2>My Profile</h2>
+
+            </div>
+
+
+            <p id="workerName">Worker Name</p>
+
+            <p id="workerPhone">Worker Phone</p>
+
+            <p id="workerDepartment">Department</p>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+
+        <p>Saaf Karachi — Field Worker Portal.</p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/worker.js"></script>
+
+</body>
+</html>

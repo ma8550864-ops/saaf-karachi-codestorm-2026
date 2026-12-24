@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#064E3B">
+    <title>Citizen Portal | Saaf Karachi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/citizen.css">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+    <header class="portal-header">
+        <a href="index.html" class="logo">
+            <span class="logo-icon">SK</span>
+            <span>Saaf Karachi</span>
+        </a>
+
+        <nav>
+            <a href="#citizen-home">Home</a>
+            <a href="#report-complaint">Report</a>
+            <a href="#track-complaint">Track Complaint</a>
+            <a href="#cool-karachi">Cool Karachi</a>
+        </nav>
+
+        <button type="button" id="citizenLogoutBtn" class="btn btn-secondary">
+            Logout
+        </button>
+    </header>
+
+    <main class="citizen-container">
+
+        <!-- Citizen Home -->
+        <section id="citizen-home" class="portal-welcome">
+            <span class="eyebrow">Citizen Portal</span>
+            <h1>Welcome to Saaf Karachi</h1>
+            <p>
+                Report cleanliness issues in your area and help make
+                Karachi a cleaner city.
+            </p>
+
+            <a href="#report-complaint" class="btn btn-primary">
+                Submit a Complaint
+            </a>
+        </section>
+
+        <!-- Citizen Account / OTP -->
+        <section id="citizen-login" class="portal-section">
+            <div class="section-heading">
+                <h2>Citizen Verification</h2>
+                <p>Verify your mobile number or email to create or access your account.</p>
+            </div>
+
+            <form id="citizenOtpForm" onsubmit="return false;">
+                <label for="citizenName">Full Name</label>
+                <input
+                    type="text"
+                    id="citizenName"
+                    name="full_name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+                <label for="citizenPhone">Mobile Number (SMS OTP)</label>
+                <input
+                    type="tel"
+                    id="citizenPhone"
+                    name="phone"
+                    placeholder="+923001234567"
+                    autocomplete="tel"
+                >
+
+                <label for="citizenEmail">Email Address (Email OTP)</label>
+                <input
+                    type="email"
+                    id="citizenEmail"
+                    name="email"
+                    placeholder="name@example.com"
+                    autocomplete="email"
+                >
+                <small>Mobile number ya email mein se koi aik enter karein.</small>
+
+                <button type="submit" id="sendCitizenOtpBtn" class="btn btn-primary">
+                    Send OTP
+                </button>
+            </form>
+
+            <form id="citizenVerifyOtpForm" onsubmit="return false;">
+                <label for="citizenOtp">Enter Verification Code</label>
+                <input
+                    type="text"
+                    id="citizenOtp"
+                    name="otp"
+                    inputmode="numeric"
+                    placeholder="Enter OTP"
+                    required
+                >
+
+                <button type="submit" id="verifyCitizenOtpBtn" class="btn btn-primary">
+                    Verify OTP
+                </button>
+            </form>
+
+            <p id="citizenAuthMessage" class="message-area" aria-live="polite"></p>
+        </section>
+
+        <!-- Report Complaint -->
+        <section id="report-complaint" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">New Complaint</span>
+                <h2>Report a Cleanliness Issue</h2>
+                <p>Provide accurate information so the issue can be reviewed.</p>
+            </div>
+
+            <form id="citizenComplaintForm" onsubmit="return false;">
+
+                <label for="complaintCategory">Complaint Category</label>
+                <select id="complaintCategory" name="category" required>
+                    <option value="">Select a category</option>
+                    <option value="garbage_pile">Garbage Pile</option>
+                    <option value="overflowing_dustbin">Overflowing Dustbin</option>
+                    <option value="dirty_street">Dirty Street / Public Place</option>
+                    <option value="illegal_dumping">Illegal Garbage Dumping</option>
+                    <option value="blocked_drain">Blocked Drain</option>
+                    <option value="other">Other Cleanliness Issue</option>
+                </select>
+
+                <label for="complaintDescription">Describe the Problem</label>
+                <textarea
+                    id="complaintDescription"
+                    name="description"
+                    rows="5"
+                    placeholder="Explain the cleanliness problem..."
+                    required
+                ></textarea>
+
+                <!-- Live Camera -->
+                <div class="camera-section">
+                    <h3>Take a Live Photo</h3>
+                    <p>Use your camera to capture fresh evidence of the issue.</p>
+
+                    <video
+                        id="citizenCameraPreview"
+                        autoplay
+                        playsinline
+                        muted
+                    ></video>
+
+                    <div class="camera-actions">
+                        <button type="button" id="openCitizenCameraBtn" class="btn btn-secondary">
+                            Open Camera
+                        </button>
+
+                        <button type="button" id="captureCitizenPhotoBtn" class="btn btn-primary">
+                            Capture Photo
+                        </button>
+
+                        <button type="button" id="closeCitizenCameraBtn" class="btn btn-secondary">
+                            Close Camera
+                        </button>
+                    </div>
+
+                    <canvas id="citizenPhotoCanvas" hidden></canvas>
+
+                    <img
+                        id="citizenPhotoPreview"
+                        alt="Captured complaint photo preview"
+                    >
+
+                    <p id="citizenCameraMessage" aria-live="polite"></p>
+                </div>
+
+                <!-- GPS Location -->
+                <div class="location-section">
+                    <h3>Complaint Location</h3>
+                    <p>Allow GPS access to identify where the issue is located.</p>
+
+                    <button type="button" id="getCitizenLocationBtn" class="btn btn-secondary">
+                        Get My Location
+                    </button>
+
+                    <input type="hidden" id="complaintLatitude" name="latitude">
+                    <input type="hidden" id="complaintLongitude" name="longitude">
+
+                    <p id="citizenLocationMessage" aria-live="polite"></p>
+
+                    <div id="citizenComplaintMap" class="map-container"></div>
+                </div>
+
+                <button type="submit" id="submitCitizenComplaintBtn" class="btn btn-primary">
+                    Submit Complaint
+                </button>
+
+                <p id="citizenComplaintMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Complaint Success -->
+        <section id="complaint-success" class="portal-section">
+            <h2>Complaint Submitted</h2>
+            <p>Your complaint has been received.</p>
+
+            <div class="complaint-reference">
+                <span>Your Complaint ID</span>
+                <strong id="generatedComplaintNumber">Not generated yet</strong>
+            </div>
+
+            <a href="#track-complaint" class="btn btn-primary">
+                Track Your Complaint
+            </a>
+        </section>
+
+        <!-- Complaint Tracking -->
+        <section id="track-complaint" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Complaint Tracking</span>
+                <h2>My Complaints</h2>
+                <p>View the progress and history of your submitted complaints.</p>
+            </div>
+
+            <button type="button" id="refreshCitizenComplaintsBtn" class="btn btn-secondary">
+                Refresh Complaints
+            </button>
+
+            <div id="citizenComplaintsList" class="complaint-list">
+                <p>Your complaint records will appear here after login.</p>
+            </div>
+
+            <div id="citizenComplaintDetails" class="complaint-details">
+                <h3>Complaint Details</h3>
+                <p id="citizenSelectedComplaintInfo">
+                    Select a complaint to view its details.
+                </p>
+
+                <div id="citizenComplaintTimeline" class="timeline">
+                    <!-- Complaint updates will appear here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Feedback -->
+        <section id="citizen-feedback" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Your Opinion Matters</span>
+                <h2>Complaint Feedback</h2>
+                <p>Share your experience after a complaint has been resolved.</p>
+            </div>
+
+            <form id="citizenFeedbackForm" onsubmit="return false;">
+                <label for="feedbackComplaintId">Complaint ID</label>
+                <input
+                    type="text"
+                    id="feedbackComplaintId"
+                    placeholder="Select your resolved complaint"
+                    required
+                >
+
+                <label for="feedbackRating">Rate the Service</label>
+                <select id="feedbackRating" required>
+                    <option value="">Select rating</option>
+                    <option value="5">5 - Excellent</option>
+                    <option value="4">4 - Good</option>
+                    <option value="3">3 - Average</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="1">1 - Very Poor</option>
+                </select>
+
+                <label for="resolutionStatus">Was Your Problem Resolved?</label>
+                <select id="resolutionStatus" required>
+                    <option value="">Select an option</option>
+                    <option value="resolved">Yes, fully resolved</option>
+                    <option value="partial">Partially resolved</option>
+                    <option value="not_resolved">No, not resolved</option>
+                </select>
+
+                <label for="feedbackComment">Additional Comments</label>
+                <textarea
+                    id="feedbackComment"
+                    rows="4"
+                    placeholder="Write your feedback..."
+                ></textarea>
+
+                <button type="submit" class="btn btn-primary">
+                    Submit Feedback
+                </button>
+
+                <p id="citizenFeedbackMessage" aria-live="polite"></p>
+            </form>
+        </section>
+
+        <!-- Notifications -->
+        <section id="citizen-notifications" class="portal-section">
+            <div class="section-heading">
+                <h2>Notifications</h2>
+                <p>Updates about your complaints and their progress.</p>
+            </div>
+
+            <button type="button" id="refreshCitizenNotificationsBtn" class="btn btn-secondary">
+                Refresh Notifications
+            </button>
+
+            <div id="citizenNotificationsList" class="notification-list">
+                <p>Your notifications will appear here.</p>
+            </div>
+        </section>
+
+        <!-- Cool Karachi -->
+        <section id="cool-karachi" class="portal-section">
+            <div class="section-heading">
+                <span class="eyebrow">Green Karachi Initiative</span>
+                <h2>Cool Karachi</h2>
+                <p>
+                    Discover green spaces, trees, shaded areas and public
+                    water points around the city.
+                </p>
+            </div>
+
+            <div class="cool-karachi-grid">
+                <article class="feature-card">
+                    <h3>Green Spaces</h3>
+                    <p>Explore parks and green areas.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Tree Locations</h3>
+                    <p>Explore tree coverage and shaded areas.</p>
+                </article>
+
+                <article class="feature-card">
+                    <h3>Public Water Points</h3>
+                    <p>Find public drinking water facilities.</p>
+                </article>
+            </div>
+
+            <div id="coolKarachiMap" class="map-container"></div>
+        </section>
+
+        <!-- Profile -->
+        <section id="citizen-profile" class="portal-section">
+            <h2>My Profile</h2>
+            <p id="citizenProfileName">Citizen Name</p>
+            <p id="citizenProfilePhone">Contact</p>
+        </section>
+
+    </main>
+
+    <footer class="main-footer">
+        <p>Saaf Karachi — Clean City, Better Future.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="js/supabase.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/location.js"></script>
+    <script src="js/maps.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/citizen.js"></script>
+</body>
+</html>

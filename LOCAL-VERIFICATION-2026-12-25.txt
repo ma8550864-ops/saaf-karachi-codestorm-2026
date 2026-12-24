@@ -1,0 +1,27 @@
+SAAF KARACHI — INDEPENDENT LOCAL VERIFICATION
+Date: 2026-12-25
+Package source: SAAF-KARACHI-REVIEWED.zip from the user's Library.
+
+Checks run in this environment:
+PASS — ZIP archive integrity (47 entries; no corrupt entry).
+PASS — Node.js syntax check for all 14 files under js/.
+PASS — Included tests/smoke.test.cjs (OTP SMS/email request and verify payloads; latest feedback lookup).
+PASS — HTML parser check on all 5 portal pages: no duplicate IDs.
+PASS — Local src/href resources referenced by the 5 HTML pages resolve inside the package.
+PASS — All 5 CSS files parse with tinycss2 without parser errors.
+PASS — vercel.json parses as JSON.
+PASS — Frontend RPC calls found in JavaScript have matching function names in supabase/schema.sql.
+PASS — No service-role key/reference found in browser HTML/JavaScript.
+
+LIMITATIONS — NOT VERIFIED:
+- The DOM-ID regex check found no direct getElementById() calls in the four portal scripts; this is not evidence that every dynamic UI interaction works.
+- SQL has not been applied to a live PostgreSQL/Supabase database; RLS and role isolation have not been tested against hosted data.
+- Real SMS/email OTP delivery and provider configuration have not been tested.
+- Supabase Edge Function has not been deployed or exercised against a live project.
+- Real Storage uploads, signed URLs, camera/GPS permissions and phone behavior have not been tested.
+- Browser end-to-end and responsive tests have not been run.
+- Vercel production deployment/domain checks have not been run.
+- Admin AI-verification and Cool Karachi map/data integration remain placeholders per the package's existing TEST-REPORT.txt.
+
+SAFETY:
+Back up the live database before applying supabase/schema.sql. Never place the Supabase service-role key in browser code. Do not share passwords in chat.

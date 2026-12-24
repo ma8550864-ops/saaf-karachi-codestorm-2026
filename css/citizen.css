@@ -1,0 +1,736 @@
+
+/* =========================================
+   SAAF KARACHI - CITIZEN PORTAL
+   Forest Green + Emerald + Mint Theme
+========================================= */
+
+:root {
+    --forest: #064E3B;
+    --forest-dark: #033B2D;
+    --emerald: #087F5B;
+    --fresh-green: #16A36A;
+    --mint: #DDF7EA;
+    --mint-light: #ECFDF3;
+    --background: #F2FAF5;
+    --white: #FFFFFF;
+    --text: #173B2E;
+    --muted: #668276;
+    --border: #DCECE2;
+    --shadow: 0 8px 25px rgba(6, 78, 59, 0.07);
+}
+
+/* GENERAL */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.citizen-container {
+    width: min(1120px, 92%);
+    margin: 35px auto 60px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* HEADER */
+
+.portal-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    min-height: 76px;
+    padding: 12px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: var(--forest);
+    box-shadow: 0 4px 18px rgba(3, 59, 45, 0.16);
+}
+
+.portal-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    font-size: 21px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--mint);
+    color: var(--forest);
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.portal-header nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.portal-header nav a {
+    color: #E7F8EF;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.portal-header nav a:hover {
+    color: #A8F0C8;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--emerald);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--forest-dark);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: var(--mint);
+    color: var(--forest);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background: #C7F0D9;
+}
+
+/* WELCOME HERO */
+
+.portal-welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 55px 48px;
+    margin-bottom: 30px;
+    border-radius: 20px;
+    background: linear-gradient(125deg, var(--forest-dark), var(--emerald));
+    color: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.portal-welcome::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -80px;
+    bottom: -140px;
+    border: 35px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--emerald);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.portal-welcome .eyebrow {
+    color: #B7F5D2;
+}
+
+.portal-welcome h1 {
+    max-width: 650px;
+    margin: 0 0 12px;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.2;
+    color: var(--white);
+}
+
+.portal-welcome p {
+    max-width: 600px;
+    margin: 0 0 25px;
+    color: #DDF7EA;
+    font-size: 16px;
+}
+
+.portal-welcome .btn-primary {
+    background: var(--white);
+    color: var(--forest);
+}
+
+.portal-welcome .btn-primary:hover {
+    background: var(--mint);
+}
+
+/* SECTIONS */
+
+.portal-section {
+    margin: 25px 0;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    scroll-margin-top: 100px;
+}
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h2,
+.portal-section > h2 {
+    margin: 0 0 8px;
+    color: var(--forest);
+    font-size: 25px;
+}
+
+.section-heading p,
+.portal-section > p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FORMS */
+
+.portal-section form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.portal-section label {
+    margin-top: 8px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.portal-section input,
+.portal-section select,
+.portal-section textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    outline: none;
+    background: #FCFEFD;
+    color: var(--text);
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.portal-section input:focus,
+.portal-section select:focus,
+.portal-section textarea:focus {
+    border-color: var(--emerald);
+    box-shadow: 0 0 0 3px rgba(8, 127, 91, 0.09);
+}
+
+.portal-section textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.portal-section input::placeholder,
+.portal-section textarea::placeholder {
+    color: #91A99D;
+}
+
+.portal-section form button {
+    align-self: flex-start;
+    margin-top: 12px;
+}
+
+/* OTP VERIFICATION */
+
+#citizen-login {
+    background: linear-gradient(135deg, #FFFFFF, var(--mint-light));
+}
+
+#citizenOtpForm,
+#citizenVerifyOtpForm {
+    max-width: 650px;
+    padding: 20px;
+    margin-bottom: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+#citizenVerifyOtpForm {
+    margin-bottom: 0;
+}
+
+#citizenAuthMessage {
+    color: var(--emerald);
+    font-weight: 600;
+}
+
+/* COMPLAINT FORM */
+
+#citizenComplaintForm {
+    gap: 12px;
+}
+
+#citizenComplaintForm > button[type="submit"] {
+    align-self: flex-start;
+    min-width: 190px;
+    margin-top: 15px;
+}
+
+/* CAMERA AND LOCATION */
+
+.camera-section,
+.location-section {
+    padding: 22px;
+    margin-top: 15px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--mint-light);
+}
+
+.camera-section h3,
+.location-section h3 {
+    margin: 0 0 6px;
+    color: var(--forest);
+    font-size: 18px;
+}
+
+.camera-section p,
+.location-section p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+#citizenCameraPreview {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    min-height: 180px;
+    max-height: 350px;
+    margin: 15px 0;
+    border-radius: 12px;
+    background: #DCECE2;
+    object-fit: cover;
+}
+
+.camera-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#citizenPhotoCanvas[hidden] {
+    display: none;
+}
+
+#citizenPhotoPreview {
+    display: block;
+    width: 100%;
+    max-width: 400px;
+    max-height: 300px;
+    margin-top: 15px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+#citizenPhotoPreview:not([src]),
+#citizenPhotoPreview[src=""] {
+    display: none;
+}
+
+#citizenCameraMessage,
+#citizenLocationMessage,
+#citizenComplaintMessage {
+    color: var(--emerald);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* MAPS */
+
+.map-container {
+    width: 100%;
+    height: 320px;
+    margin-top: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--mint);
+    z-index: 1;
+}
+
+/* COMPLAINT SUCCESS */
+
+#complaint-success {
+    text-align: center;
+    background: linear-gradient(135deg, var(--mint-light), var(--white));
+}
+
+#complaint-success h2 {
+    color: var(--forest);
+}
+
+.complaint-reference {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: fit-content;
+    min-width: 220px;
+    padding: 18px 30px;
+    margin: 22px auto;
+    border: 1px dashed var(--emerald);
+    border-radius: 12px;
+    background: var(--mint);
+}
+
+.complaint-reference span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.complaint-reference strong {
+    color: var(--forest);
+    font-size: 22px;
+}
+
+/* COMPLAINT TRACKING */
+
+#refreshCitizenComplaintsBtn,
+#refreshCitizenNotificationsBtn {
+    margin-bottom: 20px;
+}
+
+.complaint-list {
+    display: grid;
+    gap: 14px;
+}
+
+.complaint-list > * {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #FCFEFD;
+}
+
+.complaint-details {
+    padding: 22px;
+    margin-top: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--mint-light);
+}
+
+.complaint-details h3 {
+    margin-top: 0;
+    color: var(--forest);
+}
+
+#citizenSelectedComplaintInfo {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 20px;
+    padding-left: 18px;
+    border-left: 2px solid #B8E7CC;
+}
+
+.timeline > * {
+    position: relative;
+    padding: 12px 15px;
+    border-radius: 9px;
+    background: var(--white);
+}
+
+/* FEEDBACK */
+
+#citizen-feedback {
+    background: linear-gradient(135deg, #FFFFFF, #F5FCF7);
+}
+
+#citizenFeedbackForm {
+    max-width: 750px;
+}
+
+#citizenFeedbackMessage {
+    color: var(--emerald);
+    font-weight: 600;
+}
+
+/* NOTIFICATIONS */
+
+.notification-list {
+    display: grid;
+    gap: 12px;
+}
+
+.notification-list > * {
+    padding: 16px;
+    border-left: 4px solid var(--emerald);
+    border-radius: 8px;
+    background: var(--mint-light);
+    color: var(--text);
+}
+
+/* COOL KARACHI */
+
+#cool-karachi {
+    background: linear-gradient(135deg, var(--mint-light), var(--white));
+}
+
+.cool-karachi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.feature-card {
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #9CDDB8;
+}
+
+.feature-card h3 {
+    margin: 0 0 8px;
+    color: var(--forest);
+    font-size: 17px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* PROFILE */
+
+#citizen-profile {
+    background: var(--white);
+}
+
+#citizenProfileName,
+#citizenProfilePhone {
+    padding: 13px 15px;
+    margin: 12px 0 0;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--mint-light);
+    color: var(--forest);
+    font-weight: 600;
+}
+
+/* FOOTER */
+
+.main-footer {
+    padding: 25px 15px;
+    background: var(--forest);
+    color: var(--mint);
+    text-align: center;
+}
+
+.main-footer p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 900px) {
+    .portal-header {
+        flex-wrap: wrap;
+        justify-content: space-between;
+    }
+
+    .portal-header nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .cool-karachi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* RESPONSIVE MOBILE */
+
+@media (max-width: 600px) {
+    .portal-header {
+        padding: 12px 4%;
+        gap: 12px;
+    }
+
+    .portal-header .logo {
+        font-size: 17px;
+    }
+
+    .logo-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .portal-header nav {
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding: 8px 0;
+        gap: 20px;
+    }
+
+    .portal-header nav a {
+        flex-shrink: 0;
+        font-size: 12px;
+    }
+
+    .portal-header .btn {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .citizen-container {
+        width: 94%;
+        margin-top: 18px;
+    }
+
+    .portal-welcome {
+        padding: 35px 23px;
+        border-radius: 15px;
+    }
+
+    .portal-welcome h1 {
+        font-size: 29px;
+    }
+
+    .portal-welcome p {
+        font-size: 14px;
+    }
+
+    .portal-section {
+        padding: 20px 16px;
+        margin: 18px 0;
+    }
+
+    .section-heading h2,
+    .portal-section > h2 {
+        font-size: 21px;
+    }
+
+    #citizenOtpForm,
+    #citizenVerifyOtpForm {
+        padding: 15px;
+    }
+
+    .camera-section,
+    .location-section {
+        padding: 16px;
+    }
+
+    .camera-actions {
+        flex-direction: column;
+    }
+
+    .camera-actions .btn {
+        width: 100%;
+    }
+
+    .cool-karachi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-container {
+        height: 250px;
+    }
+
+    .portal-section form button {
+        width: 100%;
+    }
+
+    .complaint-reference {
+        width: 100%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+    .portal-header .logo {
+        font-size: 15px;
+    }
+
+    .portal-header .btn {
+        padding: 7px 9px;
+    }
+
+    .portal-welcome h1 {
+        font-size: 25px;
+    }
+
+    .portal-section {
+        padding: 16px 12px;
+    }
+}
